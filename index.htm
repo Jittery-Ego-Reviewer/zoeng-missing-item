@@ -785,7 +785,6 @@
       caseNo: 1,
       stage: "start",
       turnsNeeded: 1,
-      practice: 1,
       hint: false,
       thumb: false,
       sorry: 1,
@@ -883,7 +882,6 @@
       state.caseNo = n;
       state.stage = "missing";
       state.turnsNeeded = 1 + Math.floor(Math.random() * 5);
-      state.practice = 1;
       state.hint = false;
       state.thumb = false;
       state.angle = 0;
@@ -937,7 +935,7 @@
           <span class="firework" style="--x:52%;--y:62%;--delay:1s"></span>
           <div style="font-size:clamp(54px,9dvh,74px)" aria-hidden="true">🎉🎆🎉</div>
           <h2>24 宗案件，全部完成！</h2>
-          <p style="font-size:clamp(16px,2.5dvh,20px);font-weight:700;margin-bottom:22px;">叻呀！你有 48 次練習將字句嘅機會！</p>
+          <p style="font-size:clamp(16px,2.5dvh,20px);font-weight:700;margin-bottom:22px;">叻呀！你有 24 次練習將字句嘅機會！</p>
           <button id="celebrate-restart" class="primary" type="button">再玩一次</button>
         </section>`;
         $("celebrate-restart").onclick = restart;
@@ -989,7 +987,7 @@
             </div>
             <div class="talk-panel">
               <div class="bubble">
-                <p class="practice">將字句練習 ${s.practice}／2</p>
+                <p class="practice">將字句練習</p>
                 <div class="sentence">😡請你唔好再${s.hint ? '<span class="hint-word">將</span>' : ""}_________________。</div>
               </div>
               <div class="actions">
@@ -1000,7 +998,7 @@
           </div>`;
       } else if (s.stage === "sorry") {
         content = `<h2 class="stage-heading">小美知道錯喇！</h2>
-          <p class="stage-instruction">好叻！呢題練習咗兩次將字句。</p>
+          <p class="stage-instruction">好叻！呢題完成咗將字句練習。</p>
           <div class="scene-object">
             <div class="picture" aria-label="道歉小美圖片">
               ${imageMarkup(`sorry (${s.sorry})`, "對唔住！")}
@@ -1045,16 +1043,10 @@
           render();
         };
         $("spoken-btn").onclick = () => {
-          if (s.practice === 1) {
-            s.practice = 2;
-            s.hint = false;
-            render();
-          } else {
-            s.sorry = 1 + Math.floor(Math.random() * 3);
-            s.stage = "sorry";
-            s.completed.add(n);
-            render();
-          }
+          s.sorry = 1 + Math.floor(Math.random() * 3);
+          s.stage = "sorry";
+          s.completed.add(n);
+          render();
         };
       }
       if (s.stage === "sorry") {
