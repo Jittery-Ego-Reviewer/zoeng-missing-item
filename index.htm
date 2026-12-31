@@ -21,8 +21,14 @@
       box-sizing: border-box;
     }
 
+    html,
     body {
+      height: 100%;
       margin: 0;
+      overflow: hidden;
+    }
+
+    body {
       font-family: "Noto Sans TC", sans-serif;
       color: var(--ink);
       background: #d9ecdf;
@@ -47,11 +53,12 @@
 
     /* 主場景容器與手繪風室內背景 */
     .app {
-      min-height: 100vh;
+      height: 100vh;
+      height: 100dvh;
       max-width: 1500px;
       margin: auto;
       position: relative;
-      overflow-x: hidden;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, #a9dce8 0%, #d8f0eb 56%, #c18d65 56%, #aa7352 100%);
@@ -88,28 +95,22 @@
     header {
       position: relative;
       z-index: 5;
+      flex: none;
       background: #fffaf0ef;
       box-shadow: 0 5px 20px #34505a22;
-      padding: 13px clamp(16px, 4vw, 50px);
+      padding: clamp(8px, 1.3dvh, 13px) clamp(16px, 4vw, 44px);
     }
 
     .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     h1 {
-      font-size: clamp(22px, 3vw, 34px);
+      font-size: clamp(19px, 2.6vw, 30px);
       margin: 0;
       font-weight: 900;
       color: #174b66;
@@ -117,46 +118,17 @@
 
     .case {
       font-weight: 900;
-      font-size: clamp(18px, 2.2vw, 25px);
+      font-size: clamp(16px, 2vw, 22px);
       white-space: nowrap;
       color: #174b66;
     }
 
-    /* 手動選取本機 pics 資料夾按鈕 */
-    .folder-btn {
-      background: #e6f4ef;
-      color: #195647;
-      border: 2px solid #79bba4;
-      border-radius: 99px;
-      padding: 7px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s, transform 0.15s;
-    }
-
-    .folder-btn:hover {
-      background: #d3ede4;
-    }
-
-    .folder-btn:active {
-      transform: translateY(2px);
-    }
-
-    .folder-btn.loaded {
-      background: #79bba4;
-      color: #ffffff;
-      border-color: #5ca28a;
-    }
-
     .progress {
-      height: 13px;
+      height: 10px;
       background: #dce7e5;
       border-radius: 20px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-top: 7px;
     }
 
     .progress span {
@@ -167,36 +139,12 @@
       transition: width 0.35s;
     }
 
-    /* 輕量通知橫幅（取代 alert） */
-    .toast {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 50;
-      background: #174b66;
-      color: #fffaf0;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 10px 25px #0003;
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     main {
       position: relative;
       z-index: 1;
       flex: 1;
-      min-height: 620px;
-      padding: 24px clamp(16px, 4vw, 55px) 44px;
+      min-height: 0;
+      padding: clamp(10px, 1.8dvh, 22px) clamp(14px, 3vw, 44px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -204,23 +152,27 @@
 
     .scene {
       width: 100%;
-      max-width: 1200px;
-      min-height: 540px;
+      height: 100%;
+      max-width: 1180px;
       margin: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 22px;
+      justify-content: space-between;
+      gap: clamp(8px, 1.4dvh, 18px);
       position: relative;
+    }
+
+    .scene.center-stage {
+      justify-content: center;
     }
 
     .scene:before {
       content: "";
       position: absolute;
-      bottom: 18px;
+      bottom: 12px;
       width: min(95%, 1050px);
-      height: 75px;
+      height: 60px;
       border-radius: 50%;
       background: #5e48332b;
       filter: blur(18px);
@@ -236,38 +188,27 @@
     }
 
     .intro {
-      padding: 40px 24px 50px;
+      padding: clamp(12px, 2.5dvh, 36px) 20px;
     }
 
     .intro-mark {
-      font-size: clamp(75px, 12vw, 145px);
+      font-size: clamp(60px, 12dvh, 120px);
       line-height: 1;
       filter: drop-shadow(0 13px 4px #31596833);
     }
 
     .intro h2 {
-      font-size: clamp(34px, 6vw, 72px);
+      font-size: clamp(30px, 6dvh, 66px);
       color: #174b66;
-      line-height: 1.2;
-      margin: 22px 0 12px;
+      line-height: 1.18;
+      margin: clamp(12px, 2.2dvh, 22px) 0 10px;
       text-shadow: 0 3px #ffffffb5;
     }
 
     .intro p {
-      font-size: clamp(20px, 2.8vw, 30px);
+      font-size: clamp(18px, 3dvh, 28px);
       font-weight: 900;
-      margin: 0 0 30px;
-    }
-
-    .intro-tip {
-      margin-top: 22px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #2c4e5b;
-      background: #fffaf0cc;
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 99px;
+      margin: 0 0 clamp(18px, 3dvh, 28px);
     }
 
     .primary,
@@ -295,43 +236,47 @@
     .primary {
       background: var(--coral);
       color: white;
-      padding: 16px 28px;
-      font-size: clamp(17px, 2vw, 23px);
-      min-height: 60px;
+      padding: clamp(11px, 1.8dvh, 16px) clamp(20px, 2.8vw, 28px);
+      font-size: clamp(16px, 2.2dvh, 22px);
+      min-height: clamp(48px, 7dvh, 58px);
     }
 
     .start-button {
-      font-size: clamp(23px, 3vw, 32px);
-      padding: 20px 56px;
-      min-height: 80px;
-      box-shadow: 0 8px 0 #b45a4c, 0 15px 25px #284d4a33;
+      font-size: clamp(20px, 3.2dvh, 30px);
+      padding: clamp(14px, 2.2dvh, 20px) clamp(38px, 5vw, 56px);
+      min-height: clamp(60px, 8.5dvh, 76px);
+      box-shadow: 0 7px 0 #b45a4c, 0 14px 24px #284d4a33;
     }
 
     .secondary {
       background: var(--yellow);
       color: #4d3d28;
-      padding: 15px 22px;
-      font-size: clamp(16px, 1.8vw, 21px);
-      min-height: 58px;
+      padding: clamp(11px, 1.8dvh, 15px) clamp(16px, 2.2vw, 22px);
+      font-size: clamp(15px, 2.1dvh, 20px);
+      min-height: clamp(48px, 7dvh, 56px);
     }
 
     .smallbtn {
       background: #fff9e9;
       color: #1a5265;
-      padding: 11px 17px;
+      padding: 9px 18px;
       font-size: 15px;
     }
 
     .investigation {
       width: 100%;
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      justify-content: center;
+      gap: clamp(6px, 1.4dvh, 14px);
     }
 
     .stage-heading {
-      font-size: clamp(28px, 4vw, 46px);
+      font-size: clamp(24px, 4.2dvh, 42px);
+      line-height: 1.15;
       color: #174b66;
       margin: 0;
       text-shadow: 0 3px #fff9e9;
@@ -339,7 +284,8 @@
 
     .stage-instruction {
       font-weight: 900;
-      font-size: clamp(17px, 2vw, 22px);
+      font-size: clamp(15px, 2.3dvh, 21px);
+      line-height: 1.3;
       margin: 0;
       color: #234c5b;
     }
@@ -347,13 +293,13 @@
     .scene-marker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: #244b60;
       color: white;
-      padding: 8px 18px;
+      padding: 5px 15px;
       border-radius: 99px;
       font-weight: 900;
-      font-size: 16px;
+      font-size: clamp(13px, 1.9dvh, 16px);
     }
 
     .scene-object {
@@ -361,34 +307,91 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 320px;
-      width: min(100%, 650px);
+      width: min(100%, 620px);
     }
 
     .scene-object:before {
       content: "";
       position: absolute;
-      bottom: 0;
+      bottom: -4px;
       width: 78%;
-      height: 30px;
+      height: 24px;
       background: #5b493b40;
       border-radius: 50%;
       filter: blur(10px);
     }
 
-    /* 圖片展示框：適配橫向/直向與透明背景圖 */
+    /* 圖片展示框：按視窗高度彈性縮放，確保平板單頁顯示 */
     .picture {
       position: relative;
       width: min(100%, 460px);
-      height: 310px;
+      height: clamp(185px, 42dvh, 330px);
       background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--ink);
       padding: 0;
-      border-radius: 28px;
-      filter: drop-shadow(0 15px 12px #23484944);
+      border-radius: 24px;
+      filter: drop-shadow(0 12px 10px #23484944);
+    }
+
+    .sorry-stage .picture {
+      height: clamp(170px, 36dvh, 290px);
+    }
+
+    /* 說話練習階段排版：直向平板上下排，橫向平板左右分欄 */
+    .talk-layout {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8dvh, 18px);
+    }
+
+    .talk-panel {
+      width: min(100%, 560px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 1.6dvh, 16px);
+    }
+
+    .talk-layout .picture {
+      height: clamp(170px, 34dvh, 300px);
+    }
+
+    @media (min-width: 768px) and (orientation: landscape), (min-width: 960px) {
+      .talk-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(18px, 3vw, 36px);
+        max-width: 1020px;
+      }
+
+      .talk-layout .scene-object {
+        flex: 1 1 48%;
+        max-width: 460px;
+      }
+
+      .talk-layout .picture {
+        height: clamp(210px, 44dvh, 340px);
+      }
+
+      .talk-panel {
+        flex: 1 1 48%;
+        max-width: 480px;
+      }
+
+      .talk-layout .bubble:before {
+        top: 50%;
+        left: -17px;
+        transform: translateY(-50%);
+        border-width: 16px 18px 16px 0;
+        border-color: transparent #fffdf1 transparent transparent;
+      }
     }
 
     .picture.pulse {
@@ -458,9 +461,9 @@
 
     .thumb {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: -6px;
-      font-size: 72px;
+      font-size: clamp(50px, 8dvh, 72px);
       filter: drop-shadow(0 3px 2px #0004);
       animation: pop 0.3s both;
       pointer-events: none;
@@ -475,15 +478,16 @@
       }
     }
 
-    /* 互動倒轉時鐘 */
+    /* 互動倒轉時鐘（按視窗高度比例縮放） */
     .clock {
-      width: 280px;
-      height: 280px;
-      border: 14px solid #ffd777;
+      --clock-size: clamp(205px, 40dvh, 276px);
+      width: var(--clock-size);
+      height: var(--clock-size);
+      border: calc(var(--clock-size) * 0.05) solid #ffd777;
       background: radial-gradient(circle, #fffdf4 0%, #fff7e5 75%, #f8e9c6 100%);
       border-radius: 50%;
       position: relative;
-      box-shadow: inset 0 0 0 3px #d5ad69, 0 10px 0 #9f714c, 0 18px 24px #0003;
+      box-shadow: inset 0 0 0 3px #d5ad69, 0 9px 0 #9f714c, 0 16px 22px #0003;
       touch-action: none;
       cursor: grab;
       user-select: none;
@@ -499,16 +503,16 @@
       left: 50%;
       top: 50%;
       width: 2px;
-      height: 8px;
+      height: calc(var(--clock-size) * 0.028);
       background: #79909a;
       border-radius: 2px;
-      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-112px);
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--clock-size) * -0.4));
       pointer-events: none;
     }
 
     .clock-mark.major {
       width: 3px;
-      height: 13px;
+      height: calc(var(--clock-size) * 0.046);
       background: #315c70;
     }
 
@@ -516,11 +520,15 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      font-size: 19px;
+      font-size: calc(var(--clock-size) * 0.068);
       line-height: 1;
       font-weight: 900;
       color: #315c70;
-      transform: translate(-50%, -50%) translate(var(--x), var(--y));
+      transform: translate(-50%, -50%)
+        translate(
+          calc(var(--ux) * var(--clock-size) * 0.315),
+          calc(var(--uy) * var(--clock-size) * 0.315)
+        );
       pointer-events: none;
     }
 
@@ -536,15 +544,15 @@
 
     .minute-hand {
       width: 7px;
-      height: 91px;
+      height: calc(var(--clock-size) * 0.325);
       margin-left: -3.5px;
       background: #e46a55;
     }
 
     .hour-hand {
-      width: 12px;
-      height: 63px;
-      margin-left: -6px;
+      width: 11px;
+      height: calc(var(--clock-size) * 0.225);
+      margin-left: -5.5px;
       background: #315c70;
     }
 
@@ -568,28 +576,28 @@
       position: relative;
       background: #fffdf1;
       color: #253d4b;
-      border-radius: 28px;
-      padding: 20px 26px;
-      width: min(100%, 600px);
+      border-radius: 24px;
+      padding: clamp(14px, 2.2dvh, 20px) clamp(18px, 2.6vw, 26px);
+      width: 100%;
       text-align: center;
-      box-shadow: 0 9px 0 #14424a44;
+      box-shadow: 0 8px 0 #14424a44;
     }
 
     .bubble:before {
       content: "";
       position: absolute;
-      top: -17px;
+      top: -15px;
       left: 50%;
       transform: translateX(-50%);
-      border-width: 0 18px 20px;
+      border-width: 0 16px 18px;
       border-style: solid;
       border-color: transparent transparent #fffdf1;
     }
 
     .sentence {
-      font-size: clamp(21px, 2.5vw, 29px);
+      font-size: clamp(19px, 2.8dvh, 27px);
       font-weight: 900;
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-wrap: anywhere;
     }
 
@@ -602,16 +610,16 @@
     }
 
     .practice {
-      font-size: 16px;
+      font-size: clamp(14px, 2dvh, 16px);
       font-weight: 900;
       color: #a35042;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
     }
 
     .actions,
     .controls {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -619,26 +627,11 @@
     .controls {
       position: relative;
       z-index: 1;
+      flex: none;
       background: #235566df;
-      padding: 12px;
-      border-radius: 22px;
-      box-shadow: 0 12px 25px #163e4550;
-    }
-
-    .next-hint {
-      flex-basis: 100%;
-      text-align: center;
-      color: #fff8e9;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    #next-btn:disabled {
-      opacity: 0.65;
-      background: #d7d9d2;
-      color: #4c5960;
-      box-shadow: none;
-      cursor: not-allowed;
+      padding: 9px 14px;
+      border-radius: 20px;
+      box-shadow: 0 10px 22px #163e4550;
     }
 
     /* 完成 24 題慶祝畫面 */
@@ -646,18 +639,18 @@
       color: white;
       background: #21465e;
       border-radius: 28px;
-      padding: 50px 25px;
-      max-width: 700px;
+      padding: clamp(26px, 5dvh, 48px) 24px;
+      max-width: 680px;
       width: 100%;
       box-shadow: 0 20px 40px #0003;
       overflow: hidden;
     }
 
     .celebrate h2 {
-      font-size: clamp(32px, 5.5vw, 60px);
+      font-size: clamp(28px, 5.2dvh, 54px);
       position: relative;
       z-index: 1;
-      margin: 16px 0 10px;
+      margin: 12px 0 8px;
     }
 
     .celebrate p,
@@ -703,11 +696,12 @@
     footer {
       position: relative;
       z-index: 1;
+      flex: none;
       text-align: center;
       color: #fff8ed;
       background: #6e4a3b;
-      padding: 10px;
-      font-size: 13px;
+      padding: 7px 10px;
+      font-size: 12px;
     }
 
     [hidden] {
@@ -715,27 +709,28 @@
     }
 
     @media (max-width: 760px) {
-      main {
-        padding-bottom: 30px;
-        min-height: 560px;
-      }
-      .scene {
-        min-height: 490px;
-      }
-      .scene-object {
-        min-height: 245px;
-      }
-      .picture {
-        height: 240px;
-      }
       .intro {
-        padding: 28px 8px;
+        padding: 16px 8px;
       }
       .controls {
         width: 100%;
+        max-width: 420px;
       }
       .smallbtn {
         flex: 1 1 auto;
+      }
+    }
+
+    /* 極矮小螢幕保底支援捲動，避免內容被裁切 */
+    @media (max-height: 520px) {
+      html,
+      body {
+        overflow: auto;
+      }
+      .app {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
       }
     }
 
@@ -750,22 +745,11 @@
   </style>
 </head>
 <body>
-  <!-- 輕量通知橫幅 -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- 隱藏資料夾選取器（備用：供 Preview 或跨位置載入 pics 資料夾） -->
-  <input id="folder-picker" type="file" webkitdirectory directory multiple accept="image/*" hidden />
-
   <div class="app">
     <header id="game-header">
       <div class="top">
         <h1>弊家伙，有嘢唔見咗！</h1>
-        <div class="header-right">
-          <button id="load-folder-btn" class="folder-btn" type="button" title="如未能自動讀取 pics 資料夾，可按此直接選取">
-            📁 載入 pics 資料夾
-          </button>
-          <div id="case-label" class="case" aria-live="polite" hidden>案件 1／24</div>
-        </div>
+        <div id="case-label" class="case" aria-live="polite" hidden>案件 1／24</div>
       </div>
       <div id="progress-bar" class="progress" role="progressbar" aria-label="完成案件進度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" hidden>
         <span id="progress-fill"></span>
@@ -781,12 +765,10 @@
 
   <script>
     /**
-     * ==================== 圖片路徑對應表（已修復） ====================
+     * ==================== 圖片路徑對應表 ====================
      * 1. 使用網頁標準正斜線「/」，取代 Windows 反斜線「\」
      * 2. 正確對應 .jpeg（1-1 至 24-2）與 .png（sorry (1) 至 sorry (3)）
-     * 3. 支援兩種模式：
-     *    - 模式 A（自動）：將此 HTML 檔放在 pics 資料夾同一層直接打開即可讀取。
-     *    - 模式 B（手動）：按右上角「📁 載入 pics 資料夾」，直接匯入電腦中的圖片。
+     * 3. 遊戲會自動讀取同層 pics/ 資料夾內的圖片
      */
     const IMAGE_MAP = {};
     for (let n = 1; n <= 24; n++) {
@@ -796,9 +778,6 @@
     for (let n = 1; n <= 3; n++) {
       IMAGE_MAP[`sorry (${n})`] = `pics/sorry (${n}).png`; // 道歉小美透明圖
     }
-
-    // 存放用戶透過「📁 載入 pics 資料夾」匯入的圖片 ObjectURL
-    const uploadedBlobMap = {};
 
     const $ = (id) => document.getElementById(id);
 
@@ -816,61 +795,6 @@
       rotation: 0,
       completed: new Set()
     };
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
-    }
-
-    /**
-     * 將檔名正規化（移除副檔名並轉小寫），方便對應 1-1 ~ 24-2 與 sorry (1) ~ sorry (3)
-     */
-    function normalizeAssetKey(filename) {
-      const base = filename.replace(/\.[^.]+$/, "").trim().toLowerCase();
-      // 支援 sorry (1) 或 sorry(1) 等微細空白差異
-      const sorryMatch = base.match(/^sorry\s*\((\d+)\)$/);
-      if (sorryMatch) {
-        return `sorry (${sorryMatch[1]})`;
-      }
-      return base;
-    }
-
-    /**
-     * 處理用戶手動選取本機 pics 資料夾
-     */
-    function handleFolderFiles(fileList) {
-      try {
-        let matchedCount = 0;
-        Array.from(fileList).forEach((file) => {
-          if (!file.type.startsWith("image/")) return;
-          const key = normalizeAssetKey(file.name);
-          if (Object.prototype.hasOwnProperty.call(IMAGE_MAP, key)) {
-            if (uploadedBlobMap[key]) {
-              URL.revokeObjectURL(uploadedBlobMap[key]);
-            }
-            uploadedBlobMap[key] = URL.createObjectURL(file);
-            matchedCount++;
-          }
-        });
-
-        if (matchedCount > 0) {
-          const btn = $("load-folder-btn");
-          btn.classList.add("loaded");
-          btn.textContent = `✅ 已載入 ${matchedCount}／51 張圖片`;
-          showToast(`成功從資料夾載入 ${matchedCount} 張圖片！`);
-          loadVisibleImage();
-        } else {
-          showToast("未在選取的資料夾內找到 1-1.jpeg 或 sorry (1).png 等圖片檔。");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("讀取資料夾時發生錯誤，請重新嘗試。");
-      }
-    }
 
     /**
      * 產生圖片佔位 HTML（等待載入完成後替換成真正 <img>）
@@ -895,11 +819,9 @@
       const label = slot.dataset.assetLabel;
       const expectedPath = IMAGE_MAP[name] || "";
 
-      // 建立嘗試載入的候選網址清單（優先使用手動載入的本機檔，其次用相對路徑）
+      // 建立嘗試載入的候選相對路徑清單
       const candidates = [];
-      if (uploadedBlobMap[name]) {
-        candidates.push(uploadedBlobMap[name]);
-      } else if (expectedPath) {
+      if (expectedPath) {
         // encodeURI 確保檔名中的空格（例如 sorry (1).png）在任何環境都能正確解析
         candidates.push(encodeURI(expectedPath));
         // 若檔案實際副檔名略有不同（如 .jpg / .png），自動嘗試備援
@@ -922,7 +844,7 @@
 
         const tip = document.createElement("span");
         tip.className = "missing-tip";
-        tip.textContent = "請確認此網頁與 pics 資料夾放在同一層，或按右上角「📁 載入 pics 資料夾」直接匯入圖片。";
+        tip.textContent = "找不到對應圖片檔案，請檢查 pics 資料夾內容。";
 
         slot.append(message, filename, tip);
       };
@@ -972,14 +894,12 @@
     }
 
     /**
-     * 底部案件控制列
+     * 底部案件控制列（僅保留上一題與重新開始；破案後會直接跳至下一題）
      */
     function controls() {
       return `<nav class="controls" aria-label="案件控制">
         <button id="prev-btn" class="smallbtn" type="button" ${state.caseNo === 1 ? "disabled" : ""}>← 上一題</button>
-        <button id="next-btn" class="smallbtn" type="button" ${state.stage !== "sorry" ? 'disabled aria-describedby="next-hint"' : ""}>${state.stage !== "sorry" ? "🔒 " : ""}下一題 →</button>
         <button id="restart-btn" class="smallbtn" type="button">↻ 重新開始</button>
-        ${state.stage !== "sorry" ? '<span id="next-hint" class="next-hint" role="status">完成本題先可以去下一題</span>' : ""}
       </nav>`;
     }
 
@@ -989,6 +909,7 @@
     function render() {
       const s = state;
       const n = s.caseNo;
+      const sceneEl = $("scene");
 
       $("case-label").hidden = s.stage === "start";
       $("progress-bar").hidden = s.stage === "start";
@@ -997,32 +918,33 @@
       $("progress-bar").setAttribute("aria-valuenow", s.completed.size);
 
       if (s.stage === "start") {
-        $("scene").innerHTML = `<section class="intro" aria-label="開始遊戲">
+        sceneEl.classList.add("center-stage");
+        sceneEl.innerHTML = `<section class="intro" aria-label="開始遊戲">
           <div class="intro-mark" aria-hidden="true">🔎</div>
           <h2>弊家伙，有嘢唔見咗！</h2>
           <p>幫人搵返唔見咗嘅嘢！</p>
           <button id="start-btn" class="primary start-button" type="button">開始遊戲</button>
-          <div>
-            <span class="intro-tip">💡 提示：下載後把此檔放在 <strong>pics</strong> 資料夾同一層即可自動顯示圖片；在預覽視窗可先按右上角「📁 載入 pics 資料夾」。</span>
-          </div>
         </section>`;
         $("start-btn").onclick = () => newCase(1);
         return;
       }
 
       if (s.stage === "finished") {
-        $("scene").innerHTML = `<section class="celebrate">
+        sceneEl.classList.add("center-stage");
+        sceneEl.innerHTML = `<section class="celebrate">
           <span class="firework" style="--x:20%;--y:28%;--delay:0s"></span>
           <span class="firework" style="--x:75%;--y:22%;--delay:.5s"></span>
           <span class="firework" style="--x:52%;--y:62%;--delay:1s"></span>
-          <div style="font-size:75px" aria-hidden="true">🎉🎆🎉</div>
+          <div style="font-size:clamp(54px,9dvh,74px)" aria-hidden="true">🎉🎆🎉</div>
           <h2>24 宗案件，全部完成！</h2>
-          <p style="font-size:20px;font-weight:700;margin-bottom:28px;">叻呀！你有 48 次練習將字句嘅機會！</p>
+          <p style="font-size:clamp(16px,2.5dvh,20px);font-weight:700;margin-bottom:22px;">叻呀！你有 48 次練習將字句嘅機會！</p>
           <button id="celebrate-restart" class="primary" type="button">再玩一次</button>
         </section>`;
         $("celebrate-restart").onclick = restart;
         return;
       }
+
+      sceneEl.classList.remove("center-stage");
 
       let content = "";
       if (s.stage === "missing") {
@@ -1041,33 +963,41 @@
               ${Array.from({ length: 60 }, (_, i) => `<span class="clock-mark ${i % 5 === 0 ? "major" : ""}" style="--angle:${i * 6}deg" aria-hidden="true"></span>`).join("")}
               ${Array.from({ length: 12 }, (_, i) => {
                 const a = (i * Math.PI) / 6;
-                return `<span class="tick" style="--x:${Math.sin(a) * 88}px;--y:${-Math.cos(a) * 88}px" aria-hidden="true">${i || 12}</span>`;
+                return `<span class="tick" style="--ux:${Math.sin(a).toFixed(4)};--uy:${(-Math.cos(a)).toFixed(4)}" aria-hidden="true">${i || 12}</span>`;
               }).join("")}
               <span id="hour-hand" class="hand hour-hand" aria-hidden="true"></span>
               <span id="minute-hand" class="hand minute-hand" aria-hidden="true"></span>
             </div>
           </div>`;
-      } else if (s.stage === "mischief" || s.stage === "talk") {
-        content = `<h2 class="stage-heading">${s.stage === "mischief" ? "搵到搗蛋鬼小美！" : "同小美講清楚！"}</h2>
-          <p class="stage-instruction">${s.stage === "mischief" ? "點擊小美，話畀佢知唔應該咁做！" : "諗吓小美做咗咩，再讀出句子。"}</p>
+      } else if (s.stage === "mischief") {
+        content = `<h2 class="stage-heading">搵到搗蛋鬼小美！</h2>
+          <p class="stage-instruction">點擊小美，話畀佢知唔應該咁做！</p>
           <div class="scene-object">
             <button id="mischief-image" class="picture" type="button" aria-label="點擊小美圖片">
               ${imageMarkup(`${n}-1`, "小美之前做咗咩？")}
-              ${s.thumb ? '<span class="thumb" aria-label="唔應該咁做">👎</span>' : ""}
             </button>
-          </div>
-          ${
-            s.stage === "talk"
-              ? `<div class="bubble">
-                  <p class="practice">將字句練習 ${s.practice}／2</p>
-                  <div class="sentence">😡請你唔好再${s.hint ? '<span class="hint-word">將</span>' : ""}_________________。</div>
-                </div>
-                <div class="actions">
-                  <button id="hint-btn" class="secondary" type="button" ${s.hint ? "disabled" : ""}>💡 ${s.hint ? "提示已揭示" : "燈泡提示"}</button>
-                  <button id="spoken-btn" class="primary" type="button">🗣️ 我講好喇！</button>
-                </div>`
-              : ""
-          }`;
+          </div>`;
+      } else if (s.stage === "talk") {
+        content = `<h2 class="stage-heading">同小美講清楚！</h2>
+          <p class="stage-instruction">諗吓小美做咗咩，再讀出句子。</p>
+          <div class="talk-layout">
+            <div class="scene-object">
+              <button id="mischief-image" class="picture" type="button" aria-label="小美圖片">
+                ${imageMarkup(`${n}-1`, "小美之前做咗咩？")}
+                ${s.thumb ? '<span class="thumb" aria-label="唔應該咁做">👎</span>' : ""}
+              </button>
+            </div>
+            <div class="talk-panel">
+              <div class="bubble">
+                <p class="practice">將字句練習 ${s.practice}／2</p>
+                <div class="sentence">😡請你唔好再${s.hint ? '<span class="hint-word">將</span>' : ""}_________________。</div>
+              </div>
+              <div class="actions">
+                <button id="hint-btn" class="secondary" type="button" ${s.hint ? "disabled" : ""}>💡 ${s.hint ? "提示已揭示" : "燈泡提示"}</button>
+                <button id="spoken-btn" class="primary" type="button">🗣️ 我講好喇！</button>
+              </div>
+            </div>
+          </div>`;
       } else if (s.stage === "sorry") {
         content = `<h2 class="stage-heading">小美知道錯喇！</h2>
           <p class="stage-instruction">好叻！呢題練習咗兩次將字句。</p>
@@ -1079,7 +1009,7 @@
           <button id="continue-btn" class="primary" type="button">${n === 24 ? "睇吓成果 🎉" : "調查下一宗案件 →"}</button>`;
       }
 
-      $("scene").innerHTML = `<section id="right-area" class="investigation" aria-label="調查現場">
+      sceneEl.innerHTML = `<section id="right-area" class="investigation ${s.stage === "sorry" ? "sorry-stage" : ""}" aria-label="調查現場">
         <span class="scene-marker">🔎 案件 ${n}</span>
         ${content}
       </section>${controls()}`;
@@ -1089,15 +1019,6 @@
 
       // 綁定控制按鈕
       $("prev-btn").onclick = () => newCase(n - 1);
-      $("next-btn").onclick = () => {
-        if (s.stage !== "sorry") return;
-        if (n === 24) {
-          s.stage = "finished";
-          render();
-        } else {
-          newCase(n + 1);
-        }
-      };
       $("restart-btn").onclick = restart;
 
       if (s.stage === "missing") {
@@ -1111,32 +1032,30 @@
         $("hour-hand").style.transform = `rotate(${s.angle / 12}deg)`;
         setupClock();
       }
-      if (s.stage === "mischief" || s.stage === "talk") {
+      if (s.stage === "mischief") {
         $("mischief-image").onclick = () => {
-          if (s.stage === "mischief") {
-            s.thumb = true;
-            s.stage = "talk";
+          s.thumb = true;
+          s.stage = "talk";
+          render();
+        };
+      }
+      if (s.stage === "talk") {
+        $("hint-btn").onclick = () => {
+          s.hint = true;
+          render();
+        };
+        $("spoken-btn").onclick = () => {
+          if (s.practice === 1) {
+            s.practice = 2;
+            s.hint = false;
+            render();
+          } else {
+            s.sorry = 1 + Math.floor(Math.random() * 3);
+            s.stage = "sorry";
+            s.completed.add(n);
             render();
           }
         };
-        if (s.stage === "talk") {
-          $("hint-btn").onclick = () => {
-            s.hint = true;
-            render();
-          };
-          $("spoken-btn").onclick = () => {
-            if (s.practice === 1) {
-              s.practice = 2;
-              s.hint = false;
-              render();
-            } else {
-              s.sorry = 1 + Math.floor(Math.random() * 3);
-              s.stage = "sorry";
-              s.completed.add(n);
-              render();
-            }
-          };
-        }
       }
       if (s.stage === "sorry") {
         $("continue-btn").onclick = () => {
@@ -1151,7 +1070,7 @@
     }
 
     /**
-     * 時鐘逆時針累積旋轉計算
+     * 增加逆時針倒轉角度並更新指針顯示
      */
     function addRotation(deg) {
       const s = state;
@@ -1169,18 +1088,31 @@
       $("clock").setAttribute("aria-valuenow", Math.floor((s.rotation % 360) / 6));
     }
 
+    /**
+     * 計算指標或觸控點相對於時鐘中心的角度
+     */
     function pointerAngle(e, el) {
       const r = el.getBoundingClientRect();
       return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
     }
 
+    /**
+     * 綁定時鐘的滑鼠／觸控逆時針拖曳與鍵盤方向鍵操作
+     */
     function setupClock() {
       const el = $("clock");
+      if (!el) return;
+
       el.addEventListener("pointerdown", (e) => {
         state.dragging = true;
         state.lastPointerAngle = pointerAngle(e, el);
-        el.setPointerCapture(e.pointerId);
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // 忽略不支援 pointer capture 的裝置錯誤
+        }
       });
+
       el.addEventListener("pointermove", (e) => {
         if (!state.dragging || state.stage !== "clock") return;
         const a = pointerAngle(e, el);
@@ -1192,14 +1124,14 @@
           addRotation(-delta);
         }
       });
-      el.addEventListener("pointerup", () => {
+
+      const stopDrag = () => {
         state.dragging = false;
         state.lastPointerAngle = null;
-      });
-      el.addEventListener("pointercancel", () => {
-        state.dragging = false;
-        state.lastPointerAngle = null;
-      });
+      };
+      el.addEventListener("pointerup", stopDrag);
+      el.addEventListener("pointercancel", stopDrag);
+
       el.addEventListener("keydown", (e) => {
         if (["ArrowLeft", "ArrowDown"].includes(e.key)) {
           e.preventDefault();
@@ -1208,6 +1140,9 @@
       });
     }
 
+    /**
+     * 重新開始遊戲並清除所有完成進度
+     */
     function restart() {
       state.completed.clear();
       state.caseNo = 1;
@@ -1215,19 +1150,7 @@
       render();
     }
 
-    // 綁定右上角「載入 pics 資料夾」按鈕
-    $("load-folder-btn").addEventListener("click", () => {
-      $("folder-picker").click();
-    });
-
-    $("folder-picker").addEventListener("change", (e) => {
-      if (e.target.files && e.target.files.length > 0) {
-        handleFolderFiles(e.target.files);
-      }
-      e.target.value = "";
-    });
-
-    // 啟動遊戲
+    // 初始化並渲染遊戲開始畫面
     render();
   </script>
 </body>
